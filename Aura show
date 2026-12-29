@@ -1,1 +1,91 @@
-p
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Compte à rebours – Aura Show</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #1a0033, #000);
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  h1 {
+    font-size: 2rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 30px;
+  }
+  #countdown {
+    display: flex;
+    gap: 20px;
+  }
+  .box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 20px 25px;
+    text-align: center;
+    min-width: 80px;
+    box-shadow: 0 0 20px rgba(255,0,204,0.3);
+  }
+  .num {
+    font-size: 2.5rem;
+    font-weight: bold;
+  }
+  .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 5px;
+  }
+</style>
+</head>
+<body>
+  <h1>Aura Show</h1>
+  <div id="countdown">
+    <div class="box"><div class="num" id="days">0</div><div class="label">Jours</div></div>
+    <div class="box"><div class="num" id="hours">0</div><div class="label">Heures</div></div>
+    <div class="box"><div class="num" id="minutes">0</div><div class="label">Minutes</div></div>
+    <div class="box"><div class="num" id="seconds">0</div><div class="label">Secondes</div></div>
+  </div>
+
+<script>
+  // ⚠️ Remplace cette date par la date réelle de l'Aura Show
+  const targetDate = new Date("2026-12-31T20:00:00").getTime();
+
+  function update() {
+    const now = Date.now();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("countdown").innerHTML =
+        "<div class='box'><div class='num'>C'est parti !</div></div>";
+      return;
+    }
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("days").textContent = d;
+    document.getElementById("hours").textContent = String(h).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+  }
+
+  update();
+  setInterval(update, 1000);
+</script>
+</body>
+</html>
